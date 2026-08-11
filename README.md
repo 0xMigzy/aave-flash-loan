@@ -1,4 +1,4 @@
-save this # Aave V3 Flash Loan
+# Aave V3 Flash Loan
 Foundry-based fork test demonstrating an Aave V3 flash loan — borrowing and repaying USDC atomically against live mainnet state.
 ## What this does
 - Forks Ethereum mainnet using Foundry's cheatcodes
