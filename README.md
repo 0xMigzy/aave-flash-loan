@@ -1,66 +1,36 @@
-## Foundry
-
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
-
-Foundry consists of:
-
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
-
-## Documentation
-
-https://book.getfoundry.sh/
-
+save this # Aave V3 Flash Loan
+Foundry-based fork test demonstrating an Aave V3 flash loan — borrowing and repaying USDC atomically against live mainnet state.
+## What this does
+- Forks Ethereum mainnet using Foundry's cheatcodes
+- Deploys a `FlashLoanReceiver` contract wired to Aave V3's Pool
+- Borrows 1,000,000 USDC via `flashLoanSimple`
+- Repays the loan + premium within the same transaction (Aave's atomicity requirement)
+- Verifies the premium was charged correctly and the loan settled
+## Setup
+1. Clone the repo
+2. Install [Foundry](https://book.getfoundry.sh/getting-started/installation)
+3. Create a `.env` file:
+```
+   MAINNET_RPC_URL=https://your-rpc-provider-url
+   PRIVATE_KEY=0xyour_test_wallet_private_key
+```
 ## Usage
-
-### Build
-
-```shell
-$ forge build
-```
-
 ### Test
-
 ```shell
-$ forge test
+forge test --match-contract FlashLoanTest -vv
 ```
-
+### Build
+```shell
+forge build
+```
 ### Format
-
 ```shell
-$ forge fmt
+forge fmt
 ```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+## Structure
+- `src/FlashLoanReceiver.sol` — receives the flash loan, handles repayment logic
+- `test/FlashLoanTest.t.sol` — fork test that borrows and repays USDC
+- `foundry.toml` — Foundry config
+## Notes
+Built alongside Aave's own contracts:
+- https://github.com/aave/aave-v3-core
